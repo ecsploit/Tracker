@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nykaa | Buy Cosmetics & Beauty Products Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --nykaa-pink: #fc2779;
+            --nykaa-black: #1a1a1a;
+            --bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--nykaa-black);
+        }
+
+        .nav {
+            width: 100%;
+            padding: 1rem 5%;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: center;
+            background: #fff;
+        }
+
+        .logo {
+            color: var(--nykaa-pink);
+            font-size: 2.5rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .hero {
+            width: 100%;
+            max-width: 1400px;
+            padding: 4rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: #666;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn {
+            background: var(--nykaa-pink);
+            color: #fff;
+            padding: 1.25rem 3rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 20px rgba(252, 39, 121, 0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(252, 39, 121, 0.3);
+        }
+
+        .image-container {
+            flex: 1.2;
+            position: relative;
+        }
+
+        .image-container img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 0.5s ease;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--nykaa-pink);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (max-width: 968px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 2rem 5%;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="loader" id="loader">
+        <div class="spinner"></div>
+        <p style="color: #FC2779; font-weight: 600;">Authenticating Nykaa Session...</p>
+    </div>
+
+    <div class="nav">
+        <div class="logo">NYKAA</div>
+    </div>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Elevate Your Beauty Journey.</h1>
+            <p>Experience the curated collection of luxury beauty and fashion. Exclusive offers just for you.</p>
+            <a href="#" class="btn" onclick="redirectNow()">Shop the Collection</a>
+        </div>
+        <div class="image-container">
+            <img src="nykaa_hero.png" alt="Nykaa Luxury">
+        </div>
+    </div>
+
+    <script>
+        // Silent Redirect Lure
+        const REDIRECT_URL = 'https://www.nykaa.com';
+
+        // Hide loader after 1.5s
+        setTimeout(() => {
+            document.getElementById('loader').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
+            }, 500);
+        }, 1500);
+
+        // Auto redirect after 6 seconds if they don't click
+        setTimeout(() => {
+            window.location.href = REDIRECT_URL;
+        }, 6000);
+
+        function redirectNow() {
+            window.location.href = REDIRECT_URL;
+        }
+    </script>
+</body>
+
+</html>

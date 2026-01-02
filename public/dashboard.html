@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracker Dashboard | Premium Insights</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tracker Insights</h1>
+            <button class="btn" onclick="fetchData()">Refresh Data</button>
+        </header>
+
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="stat-label">Total Requests</div>
+                <div class="stat-value" id="totalRequests">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Unique IPs</div>
+                <div class="stat-value" id="uniqueIPs">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Top OS</div>
+                <div class="stat-value" id="topOS">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Top Browser</div>
+                <div class="stat-value" id="topBrowser">-</div>
+            </div>
+        </div>
+
+        <div class="log-table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Method</th>
+                        <th>Path</th>
+                        <th>IP Address</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="logBody">
+                    <!-- Logs will be injected here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="modal" id="detailsModal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h2 id="modalTitle">Request Details</h2>
+            <div class="json-view" id="jsonView"></div>
+            <button class="btn" style="margin-top: 2rem;" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        async function fetchData() {
+            try {
+                const logsRes = await fetch('/api/logs');
+                const statsRes = await fetch('/api/stats');
+                
+                const logs = await logsRes.json();
+                const stats = await statsRes.json();
+
+                updateStats(stats);
+                updateLogs(logs);
+            } catch (err) {
+                console.error('Error fetching data:', err);
+            }
+        }
+
+        function updateStats(stats) {
+            document.getElementById('totalRequests').textContent = stats.totalRequests;
+            document.getElementById('uniqueIPs').textContent = Object.keys(stats.topIPs).length;
+            
+            const topOS = Object.entries(stats.os).sort((a,b) => b[1] - a[1])[0];
+            document.getElementById('topOS').textContent = topOS ? topOS[0] : 'N/A';
+
+            const topBrowser = Object.entries(stats.browsers).sort((a,b) => b[1] - a[1])[0];
+            document.getElementById('topBrowser').textContent = topBrowser ? topBrowser[0] : 'N/A';
+        }
+
+        function updateLogs(logs) {
+            const body = document.getElementById('logBody');
+            body.innerHTML = '';
+
+            logs.forEach(log => {
+                const tr = document.createElement('tr');
+                const date = new Date(log.timestamp).toLocaleTimeString();
+                
+                tr.innerHTML = `
+                    <td><span class="timestamp">${date}</span></td>
+                    <td><span class="method method-${log.method}">${log.method}</span></td>
+                    <td>${log.url}</td>
+                    <td>${log.ip}</td>
+                    <td><button class="btn" onclick='showDetails(${JSON.stringify(log)})'>View</button></td>
+                `;
+                body.appendChild(tr);
+            });
+        }
+
+        function showDetails(log) {
+            document.getElementById('jsonView').textContent = JSON.stringify(log, null, 2);
+            document.getElementById('detailsModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('detailsModal').style.display = 'none';
+        }
+
+        // Initial fetch
+        fetchData();
+        // Polling for real-time feel
+        setInterval(fetchData, 5000);
+    </script>
+</body>
+</html>
